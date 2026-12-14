@@ -25,5 +25,5 @@ df = pd.DataFrame(dados)
 #print(df['forks'])
 
 #as colunas com maiores forks (5 maiores)
-top5valores = df['forks'].nlargest(5)
+top5valores = df['stargazers_count'].nlargest(5)
 print(top5valores)
