@@ -31,8 +31,10 @@ df = pd.DataFrame(dados)
 
 
 #Contar quantos repositorios tem
-dfTotal = df["id"].value_counts()
-print(dfTotal)
+
+#dfTotal = df["id"].value_counts()
+#print(dfTotal)
+
 #output do terminal
 """
 id
@@ -49,3 +51,13 @@ id
 1373532005    1
 Name: count, Length: 100, dtype: int64 | logo sei que tem 100 repositorios por conta do Length: 100 e que cada repositorio tem apenas 1 ID
 """
+
+
+
+#filtra todas os repositorios que usam python
+dfPython = df[df["language"].isin(["Python"])]
+
+#conta o numero de linhas da coluna 
+dfPythonContagem =len(dfPython)
+
+print(dfPythonContagem)
