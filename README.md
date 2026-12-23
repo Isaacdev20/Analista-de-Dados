@@ -27,8 +27,6 @@ O desafio consiste em estruturar um script em Python capaz de:
 
 ---
 
-
-
 ## 🔍 Como o Código Funciona (`analise-microsoft.py`)
 
 O script [`analise-microsoft.py`](./analise-microsoft.py) segue um fluxo simples e direto de extração e análise de dados:
@@ -92,3 +90,57 @@ ANALISTA DE DAOS/
 ├── analise-microsoft.py   # Script principal de coleta e análise via API do GitHub
 └── README.md              # Documentação do projeto
 ```
+
+
+---
+
+
+## MISSÃO 003 — Análise exploratória de dados (EDA)
+
+
+
+Agora quero que você deixe de simplesmente mostrar dados e comece a encontrar informações relevantes.
+
+Nova demanda da gerência:
+
+A Microsoft possui centenas de projetos públicos. Precisamos entender o comportamento desses repositórios e identificar padrões.
+Requisitos da missão
+Utilizando o mesmo DataFrame, desenvolva as seguintes análises:
+ID	Solicitação	Indicador
+01	Quantos repositórios existem?	Total de registros
+02	Quantos utilizam Python?	Contagem por linguagem
+03	Quais são as 5 linguagens mais utilizadas?	Frequência
+04	Quais são os 10 projetos mais populares?	Estrelas
+05	Quais são os 5 projetos com mais forks?	Forks
+06	Qual é a média de estrelas dos projetos?	Média
+07	Qual projeto possui mais issues abertas?	Issues
+Novos conhecimentos que você precisará pesquisar
+Quero que aprenda a utilizar:
+
+- value_counts()
+- mean()
+- max()
+- sort_values()
+- nlargest()
+- isnull()
+- describe()
+  Não precisa aprender tudo de uma vez. Consulte a documentação do Pandas.
+
+4. Entrega profissional
+   Além do código, quero que você escreva uma pequena análise executiva respondendo:
+5. Qual linguagem domina os projetos analisados?
+6. Qual projeto apresenta maior popularidade?
+7. O que você percebeu sobre os projetos com mais estrelas?
+8. Que conclusão você apresentaria à gerência?
+   Padrão de entrega
+
+- Arquivo Python atualizado.
+- Resultados das sete análises.
+- Conclusão executiva.
+- Explicação das funções Pandas utilizadas.
+
+Uma orientação: não quero que você apenas execute funções. Quero que entenda por que está utilizando cada uma delas.
+
+Estamos desenvolvendo seu raciocínio analítico, não apenas sua capacidade de programar.
+
+Quando terminar, envie seu código. Vou fazer uma revisão técnica como se estivesse avaliando o trabalho de um analista da minha equipe.
