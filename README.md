@@ -140,6 +140,23 @@ Durante o desenvolvimento, foram praticados:
 
 ---
 
-**Status:** Análise exploratória concluída.  
+## 10. Missão 004 — Fechamento de Pandas + Avaliação Gerencial
+
+### Parte 1 — Tarefas no código (`analise-microsoft.py`)
+
+- [ ] **Fechar o item 5.8:** Descobrir quantos repositórios estão sem linguagem definida na coluna `language` e listar o `full_name` deles *(dica: `.isna()` no Pandas)*.
+- [ ] **Testar a média de estrelas:** Calcular a **mediana** de `stargazers_count` e comparar com a média de **22.676,15**.
+- [ ] **Limpar o script:** Remover códigos comentados e variáveis antigas que não estão sendo usadas no resultado final.
+- [ ] **Atualizar o README:** Preencher o resultado do item **5.8** após rodar a consulta.
+
+### Parte 2 — Avaliação Gerencial (responder na reunião de alinhamento)
+
+- [ ] **1. Média vs. Realidade:** A média deu ~22,6 mil estrelas. Com base no Top 10 e na mediana que você calcular, você diria para a diretoria que *"um repositório típico da Microsoft tem cerca de 22 mil estrelas"*? Por quê?
+- [ ] **2. Estrelas vs. Forks:** Três projetos do Top 5 de forks são educacionais (`generative-ai-for-beginners`, `ai-agents-for-beginners`, `Web-Dev-For-Beginners`). Por que cursos recebem proporcionalmente muito mais **forks** do que ferramentas como `PowerToys` ou `terminal`?
+- [ ] **3. Visão crítica de negócio:** O `microsoft/vscode` tem **20.826 issues abertas**. Se um diretor disser *"O VS Code está cheio de bugs e fora de controle"*, como você responderia usando contexto de dados?
+
+---
+
+**Status:** Em andamento — Missão 004.  
 **Projeto:** 001 — Repositórios da Microsoft.  
 **Área:** Análise de Dados.
