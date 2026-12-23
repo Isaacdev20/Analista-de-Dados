@@ -1,146 +1,145 @@
-Escolhi os repositorios:
-`playwright-cli`, ` "stargazers_count": 15748`,`"language": "TypeScript"`
+# Projeto 001 — Análise de Dados dos Repositórios da Microsoft
 
-# 📊 Análise de Repositórios da Microsoft no GitHub
+## 1. Sobre o projeto
 
-`TokenEconomizer , "stargazers_count": 8498`, `"language": "Python",`
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Pandas](<https://img.shields.io/badge/Pandas-Data%20Analysis-150458?style=for-the-badge&logo=pandas&logoColor=white>)
-![Requests](https://img.shields.io/badge/Requests-HTTP-2CA5E0?style=for-the-badge)
-![GitHub API](<https://img.shields.io/badge/GitHub-REST%20API-181717?style=for-the-badge&logo=github&logoColor=white>)
+Este projeto tem como objetivo realizar uma análise exploratória dos repositórios públicos da Microsoft disponíveis na plataforma GitHub, utilizando Python e Pandas.
 
-`UFO`, `"stargazers_count": 8498`, `"language": "Python"`
-Projeto de análise de dados em Python que consome a **API pública do GitHub** para coletar, estruturar e analisar os repositórios da organização **Microsoft** utilizando `requests` e `pandas`.
+A análise busca identificar as linguagens de programação mais utilizadas, os projetos com maior popularidade, a quantidade de forks e outras informações relevantes para compreender o perfil dos repositórios analisados.
+
+## 2. Fonte dos dados
+
+- **Plataforma:** GitHub
+- **Organização:** Microsoft
+- **API:** GitHub REST API
+- **Endpoint:** `https://api.github.com/orgs/microsoft/repos?per_page=100&sort=updated`
+- **Quantidade analisada:** 100 repositórios
+
+## 3. Tecnologias utilizadas
+
+- Python
+- Pandas
+- Requests
+- GitHub API
+
+## 4. Análises realizadas
+
+Foram realizadas as seguintes análises:
+
+1. Quantidade total de repositórios.
+2. Quantidade de repositórios desenvolvidos em Python.
+3. Linguagens de programação mais frequentes.
+4. Top 10 projetos com mais estrelas.
+5. Top 5 projetos com mais forks.
+6. Média de estrelas dos repositórios.
+7. Projeto com maior quantidade de issues abertas.
+8. Identificação de repositórios sem linguagem principal identificada.
+
+## 5. Resultados
+
+### 5.1 Quantidade total de repositórios
+
+Foram analisados **100 repositórios** retornados pela API.
+
+### 5.2 Repositórios desenvolvidos em Python
+
+Foram identificados **31 repositórios** cuja linguagem principal é Python.
+
+### 5.3 Top 5 linguagens de programação
+
+| Linguagem | Quantidade |
+|---|---:|
+| Python | 31 |
+| TypeScript | 15 |
+| C++ | 11 |
+| C# | 9 |
+| Jupyter Notebook | 8 |
+
+A linguagem Python apresentou a maior frequência entre os repositórios analisados.
+
+### 5.4 Top 10 projetos por quantidade de estrelas
+
+| Projeto | Estrelas |
+|---|---:|
+| microsoft/markitdown | 203.949 |
+| microsoft/vscode | 194.703 |
+| microsoft/PowerToys | 142.820 |
+| microsoft/generative-ai-for-beginners | 125.877 |
+| microsoft/TypeScript | 112.185 |
+| microsoft/terminal | 105.758 |
+| microsoft/playwright | 103.261 |
+| microsoft/Web-Dev-For-Beginners | 97.359 |
+| microsoft/ai-agents-for-beginners | 83.979 |
+| microsoft/AI-For-Beginners | 72.169 |
+
+O projeto `microsoft/markitdown` apresentou a maior quantidade de estrelas, com **203.949**.
+
+### 5.5 Top 5 projetos por quantidade de forks
+
+| Projeto | Forks |
+|---|---:|
+| microsoft/generative-ai-for-beginners | 68.027 |
+| microsoft/vscode | 43.498 |
+| microsoft/ai-agents-for-beginners | 27.499 |
+| microsoft/Web-Dev-For-Beginners | 16.279 |
+| microsoft/markitdown | 15.676 |
+
+O projeto `microsoft/generative-ai-for-beginners` apresentou a maior quantidade de forks, com **68.027**.
+
+### 5.6 Média de estrelas
+
+A média de estrelas dos 100 repositórios analisados foi de:
+
+**22.676,15 estrelas.**
+
+### 5.7 Projeto com mais issues abertas
+
+O projeto com maior quantidade de issues abertas foi:
+
+- **Projeto:** microsoft/vscode
+- **Issues abertas:** 20.826
+
+### 5.8 Repositórios sem linguagem identificada
+
+Resultado: **Pendente de consulta.**
+
+## 6. Interpretação dos resultados
+
+A análise demonstra que Python foi a linguagem mais frequente entre os repositórios consultados, seguida por TypeScript e C++.
+
+O projeto `microsoft/markitdown` liderou em quantidade de estrelas, enquanto `microsoft/generative-ai-for-beginners` apresentou o maior número de forks.
+
+O Visual Studio Code também se destacou, aparecendo entre os projetos com mais estrelas e forks, além de apresentar a maior quantidade de issues abertas.
+
+Esses indicadores mostram diferentes aspectos dos projetos: estrelas representam reconhecimento dos usuários, forks indicam cópias do repositório feitas por outros usuários e issues abertas representam demandas, problemas ou discussões registradas no projeto.
+
+## 7. Conclusão
+
+O projeto permitiu aplicar conceitos fundamentais de análise de dados utilizando Python e Pandas, desde a coleta de informações por meio de uma API até a exploração, filtragem, ordenação e interpretação dos dados.
+
+A experiência também demonstrou como dados públicos podem ser transformados em informações úteis para identificar tendências e comparar projetos de software.
+
+## 8. Limitações da análise
+
+- Foram analisados apenas 100 repositórios retornados pela consulta.
+- Os dados representam o momento em que a API foi consultada e podem mudar.
+- A quantidade de estrelas, forks e issues não representa isoladamente a qualidade de um projeto.
+- A análise não contempla necessariamente todos os repositórios públicos da Microsoft.
+
+## 9. Aprendizados
+
+Durante o desenvolvimento, foram praticados:
+
+- Consumo de APIs com Python e Requests.
+- Manipulação de dados com Pandas.
+- Criação de DataFrames.
+- Filtragem de registros.
+- Contagem de valores.
+- Ordenação de dados com `nlargest()`.
+- Cálculo de média com `mean()`.
+- Interpretação de resultados.
 
 ---
 
-## 🎯 Objetivos do Exercício
-
-O desafio consiste em estruturar um script em Python capaz de:
-
-- [X] Consumir os dados da API do GitHub e criar uma tabela com **Pandas** (`DataFrame`).
-- [X] Exibir o **nome** dos repositórios (`name`).
-- [X] Exibir a **linguagem de programação** principal (`language`).
-- [X] Exibir a **quantidade de estrelas** (`stargazers_count`).
-- [X] Exibir a **quantidade de forks** (`forks`).
-- [X] Identificar os **5 projetos com maiores métricas** e exibir o resultado no terminal.
-
----
-
-## 🔍 Como o Código Funciona (`analise-microsoft.py`)
-
-O script [`analise-microsoft.py`](./analise-microsoft.py) segue um fluxo simples e direto de extração e análise de dados:
-
-1. **Coleta de dados via API:**
-   Faz uma requisição `GET` para o endpoint oficial do GitHub buscando até **100 repositórios** da Microsoft ordenados pela última atualização:
-
-   ```python
-   url = "https://api.github.com/orgs/microsoft/repos?per_page=100&sort=updated"
-   resposta = requests.get(url)
-   dados = resposta.json()
-   ```
-2. **Estruturação em Tabela (DataFrame):**
-   Converte o retorno JSON em um `DataFrame` do Pandas para facilitar a manipulação das colunas:
-
-   ```python
-   df = pd.DataFrame(dados)
-   ```
-3. **Exploração de Colunas (disponíveis no código):**
-   O script contém trechos comentados prontos para inspecionar rapidamente:
-
-   - `resposta.status_code` — status HTTP da requisição.
-   - `df` — tabela completa retornada pela API.
-   - `df['name']` — nome de cada repositório.
-   - `df['language']` — linguagem de programação predominante.
-   - `df['forks']` — número de forks.
-4. **Ranking dos Top 5:**
-   Utiliza o método `.nlargest(5)` para extrair e imprimir no terminal os 5 maiores valores da coluna `stargazers_count`:
-
-```python
-top5_estrelas = df.nlargest(5, 'stargazers_count')[['name', 'language', 'stargazers_count', 'forks']]
-print(top5_estrelas)
-```
-
----
-
-## 🚀 Como Executar o Projeto
-
-### Pré-requisitos
-
-Certifique-se de ter o **Python 3** instalado em sua máquina.
-
-### 1. Instale as dependências
-
-```bash
-pip install pandas requests
-```
-
-### 2. Execute o script
-
-```bash
-python analise-microsoft.py
-```
-
----
-
-## 📁 Estrutura do Projeto
-
-```text
-ANALISTA DE DAOS/
-├── analise-microsoft.py   # Script principal de coleta e análise via API do GitHub
-└── README.md              # Documentação do projeto
-```
-
-
----
-
-
-## MISSÃO 003 — Análise exploratória de dados (EDA)
-
-
-
-Agora quero que você deixe de simplesmente mostrar dados e comece a encontrar informações relevantes.
-
-Nova demanda da gerência:
-
-A Microsoft possui centenas de projetos públicos. Precisamos entender o comportamento desses repositórios e identificar padrões.
-Requisitos da missão
-Utilizando o mesmo DataFrame, desenvolva as seguintes análises:
-ID	Solicitação	Indicador
-01	Quantos repositórios existem?	Total de registros
-02	Quantos utilizam Python?	Contagem por linguagem
-03	Quais são as 5 linguagens mais utilizadas?	Frequência
-04	Quais são os 10 projetos mais populares?	Estrelas
-05	Quais são os 5 projetos com mais forks?	Forks
-06	Qual é a média de estrelas dos projetos?	Média
-07	Qual projeto possui mais issues abertas?	Issues
-Novos conhecimentos que você precisará pesquisar
-Quero que aprenda a utilizar:
-
-- value_counts()
-- mean()
-- max()
-- sort_values()
-- nlargest()
-- isnull()
-- describe()
-  Não precisa aprender tudo de uma vez. Consulte a documentação do Pandas.
-
-4. Entrega profissional
-   Além do código, quero que você escreva uma pequena análise executiva respondendo:
-5. Qual linguagem domina os projetos analisados?
-6. Qual projeto apresenta maior popularidade?
-7. O que você percebeu sobre os projetos com mais estrelas?
-8. Que conclusão você apresentaria à gerência?
-   Padrão de entrega
-
-- Arquivo Python atualizado.
-- Resultados das sete análises.
-- Conclusão executiva.
-- Explicação das funções Pandas utilizadas.
-
-Uma orientação: não quero que você apenas execute funções. Quero que entenda por que está utilizando cada uma delas.
-
-Estamos desenvolvendo seu raciocínio analítico, não apenas sua capacidade de programar.
-
-Quando terminar, envie seu código. Vou fazer uma revisão técnica como se estivesse avaliando o trabalho de um analista da minha equipe.
+**Status:** Análise exploratória concluída.  
+**Projeto:** 001 — Repositórios da Microsoft.  
+**Área:** Análise de Dados.
