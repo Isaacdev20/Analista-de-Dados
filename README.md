@@ -46,42 +46,42 @@ Foram identificados **31 repositórios** cuja linguagem principal é Python.
 
 ### 5.3 Top 5 linguagens de programação
 
-| Linguagem | Quantidade |
-|---|---:|
-| Python | 31 |
-| TypeScript | 15 |
-| C++ | 11 |
-| C# | 9 |
-| Jupyter Notebook | 8 |
+| Linguagem        | Quantidade |
+| ---------------- | ---------: |
+| Python           |         31 |
+| TypeScript       |         15 |
+| C++              |         11 |
+| C#               |          9 |
+| Jupyter Notebook |          8 |
 
 A linguagem Python apresentou a maior frequência entre os repositórios analisados.
 
 ### 5.4 Top 10 projetos por quantidade de estrelas
 
-| Projeto | Estrelas |
-|---|---:|
-| microsoft/markitdown | 203.949 |
-| microsoft/vscode | 194.703 |
-| microsoft/PowerToys | 142.820 |
-| microsoft/generative-ai-for-beginners | 125.877 |
-| microsoft/TypeScript | 112.185 |
-| microsoft/terminal | 105.758 |
-| microsoft/playwright | 103.261 |
-| microsoft/Web-Dev-For-Beginners | 97.359 |
-| microsoft/ai-agents-for-beginners | 83.979 |
-| microsoft/AI-For-Beginners | 72.169 |
+| Projeto                               | Estrelas |
+| ------------------------------------- | -------: |
+| microsoft/markitdown                  |  203.949 |
+| microsoft/vscode                      |  194.703 |
+| microsoft/PowerToys                   |  142.820 |
+| microsoft/generative-ai-for-beginners |  125.877 |
+| microsoft/TypeScript                  |  112.185 |
+| microsoft/terminal                    |  105.758 |
+| microsoft/playwright                  |  103.261 |
+| microsoft/Web-Dev-For-Beginners       |   97.359 |
+| microsoft/ai-agents-for-beginners     |   83.979 |
+| microsoft/AI-For-Beginners            |   72.169 |
 
 O projeto `microsoft/markitdown` apresentou a maior quantidade de estrelas, com **203.949**.
 
 ### 5.5 Top 5 projetos por quantidade de forks
 
-| Projeto | Forks |
-|---|---:|
+| Projeto                               |  Forks |
+| ------------------------------------- | -----: |
 | microsoft/generative-ai-for-beginners | 68.027 |
-| microsoft/vscode | 43.498 |
-| microsoft/ai-agents-for-beginners | 27.499 |
-| microsoft/Web-Dev-For-Beginners | 16.279 |
-| microsoft/markitdown | 15.676 |
+| microsoft/vscode                      | 43.498 |
+| microsoft/ai-agents-for-beginners     | 27.499 |
+| microsoft/Web-Dev-For-Beginners       | 16.279 |
+| microsoft/markitdown                  | 15.676 |
 
 O projeto `microsoft/generative-ai-for-beginners` apresentou a maior quantidade de forks, com **68.027**.
 
@@ -163,3 +163,14 @@ Durante o desenvolvimento, foram praticados:
 **Status:** Em andamento — Missão 005.  
 **Projeto:** 001 — Repositórios da Microsoft.  
 **Área:** Análise de Dados.
+
+---
+
+Esse comando combina o método `.isna()`, que identifica onde há valores ausentes (`NaN`, `None` ou `NaT`) retornando `True`, com `.sum()`, que soma essas ocorrências. [[1](https://python.paanalytics.net/seo/como-tratar-valores-ausentes-pandas/), [2](https://www.ionos.com/pt-br/digitalguide/sites-de-internet/desenvolvimento-web/python-pandas-dataframe-isna/)]
+
+`.loc` para selecionar uma coluna:
+
+```python
+#mostrar o nome desses vazios
+NameNullCountLanguage= df.loc[df["language"].isna(),"full_name"]
+```
