@@ -140,23 +140,54 @@ Durante o desenvolvimento, foram praticados:
 
 ---
 
-## 10. Missão 005 — Banco de Dados e Primeiras Consultas SQL
+## 10. Missão 005 — Pipeline ETL + SQL Completo (Nível Médio/Grande)
 
-### Parte 1 — Preparar e salvar os dados no banco (ETL básico)
+> **Objetivo da sprint:** Sair de um script exploratório simples e construir uma base SQL estruturada com **múltiplas páginas da API**, **duas tabelas relacionadas** e um pacote completo de **13 consultas SQL** (do básico ao intermediário) + **insights executivos**.
 
-- [ ] **Criar o script de carga (`carregar_banco.py`):** Buscar os dados da API do GitHub (Microsoft) e selecionar apenas as colunas úteis:
+### Parte 1 — Pipeline de Dados / ETL (`carregar_banco.py`)
+
+- [ ] **Coleta paginada (300 repositórios):** Buscar **3 páginas** da API do GitHub (`per_page=100&page=1`, `2` e `3`) usando um loop `for`, juntando tudo em um único DataFrame.
+- [ ] **Limpeza e seleção de colunas:** Remover possíveis duplicatas por `id` e manter apenas as colunas úteis:
   `id`, `name`, `full_name`, `language`, `stargazers_count`, `forks_count`, `open_issues_count`, `created_at`, `updated_at`.
-- [ ] **Salvar na tabela `repositorios`:** Persistir o DataFrame em um banco de dados SQL (SQLite com `sqlite3` + `df.to_sql(...)`, ou PostgreSQL).
+- [ ] **Persistência da tabela `repositorios`:** Salvar o DataFrame limpo no banco de dados (SQLite com `sqlite3` + `df.to_sql(...)`, ou PostgreSQL) usando `if_exists="replace"`.
+- [ ] **Modelagem da 2ª tabela (`linguagens_categoria`):** Criar uma tabela auxiliar no mesmo banco relacionando `language` com uma `categoria` (ex.: `Python -> Dados/IA`, `Jupyter Notebook -> Dados/IA`, `TypeScript -> Web`, `JavaScript -> Web`, `C++ -> Sistemas`, `Rust -> Sistemas`, `C# -> Enterprise`, etc.) para praticar `JOIN`.
+- [ ] **Log de execução:** Exibir no terminal quantos repositórios foram coletados, quantos foram salvos e confirmar o sucesso da carga.
 
-### Parte 2 — As 7 consultas SQL obrigatórias (`consultas.sql`)
+### Parte 2 — Consultas SQL Fundamentais (`consultas.sql`)
 
-- [ ] **1. Total de repositórios:** usar `SELECT` e `COUNT(*)`.
-- [ ] **2. Repositórios em Python:** usar `WHERE language = 'Python'`.
-- [ ] **3. Top 5 linguagens mais usadas:** usar `GROUP BY`, `COUNT(*)`, `ORDER BY` e `LIMIT` *(filtrando `WHERE language IS NOT NULL`)*.
-- [ ] **4. Top 10 projetos com mais estrelas:** retornar `full_name` e `stargazers_count` com `ORDER BY ... DESC LIMIT 10`.
-- [ ] **5. Top 5 projetos com mais forks:** retornar `full_name` e `forks_count`.
-- [ ] **6. Média de estrelas:** usar `AVG(stargazers_count)`.
-- [ ] **7. Repositórios sem linguagem identificada:** usar `WHERE language IS NULL` para listar os nomes e contar quantos são.
+- [ ] **Q01 (Contagem total):** Quantidade total de repositórios na tabela `repositorios` (`COUNT(*)`).
+- [ ] **Q02 (Filtro composto):** Listar `full_name` e `stargazers_count` dos repositórios em **Python** com **mais de 1.000 estrelas** (`WHERE ... AND ...`), ordenados do maior para o menor.
+- [ ] **Q03 (Top 10 Estrelas):** Top 10 projetos com mais estrelas trazendo `full_name`, `language` e `stargazers_count`.
+- [ ] **Q04 (Top 10 Forks):** Top 10 projetos com mais forks trazendo `full_name`, `language` e `forks_count`.
+- [ ] **Q05 (Valores nulos):** Listar os repositórios com `language IS NULL` e contar quantos são.
+- [ ] **Q06 (Busca textual com `LIKE`):** Encontrar todos os projetos educacionais cujo nome contenha `"beginners"` (dica: `LOWER(name) LIKE '%beginners%'`), mostrando estrelas e forks.
+
+### Parte 3 — Agregações e Agrupamentos (`GROUP BY` e `HAVING`)
+
+- [ ] **Q07 (Top 10 Linguagens):** Ranking das 10 linguagens com mais repositórios (ignorando nulos).
+- [ ] **Q08 (Raio-X por linguagem):** Para cada linguagem, calcular: quantidade de repos (`COUNT`), soma de estrelas (`SUM`), média de estrelas arredondada (`ROUND(AVG(...), 2)`) e maior estrela (`MAX`), ordenado pela soma de estrelas.
+- [ ] **Q09 (Filtro após agrupamento com `HAVING`):** Mostrar apenas as linguagens que possuem **pelo menos 5 repositórios** E **média de estrelas maior que 5.000**.
+- [ ] **Q10 (Evolução anual):** Contar quantos repositórios foram criados por ano extraindo o ano de `created_at` *(SQLite: `SUBSTR(created_at, 1, 4)` | PostgreSQL: `EXTRACT(YEAR FROM created_at::timestamp)`)*.
+
+### Parte 4 — SQL Intermediário (`CASE WHEN`, Métricas Derivadas e `JOIN`)
+
+- [ ] **Q11 (Segmentação com `CASE WHEN`):** Classificar cada repositório em faixas de popularidade:
+  - `Gigante`: >= 50.000 estrelas
+  - `Popular`: 5.000 a 49.999 estrelas
+  - `Médio`: 500 a 4.999 estrelas
+  - `Pequeno`: < 500 estrelas
+  Contar quantos repositórios existem em cada faixa.
+- [ ] **Q12 (Taxa Forks/Estrelas):** Para repositórios com mais de 1.000 estrelas, calcular `ROUND(forks_count * 1.0 / stargazers_count, 2) AS taxa_fork_estrela` e listar os **Top 10** com maior taxa.
+- [ ] **Q13 (`LEFT JOIN` entre tabelas):** Juntar `repositorios` com `linguagens_categoria` (tratando linguagens sem categoria como `'Outros'` com `COALESCE`) e calcular, por categoria: quantidade de repos, total de estrelas e total de forks.
+
+### Parte 5 — Entrega Profissional & Relatório Executivo
+
+- [ ] **Documentação das queries:** Salvar todas as 13 consultas organizadas e comentadas em `consultas.sql` (cada query com a pergunta de negócio acima).
+- [ ] **Script executor (opcional, bônus):** Criar um `executar_consultas.py` que lê/executa as queries no banco e imprime os resultados formatados no terminal.
+- [ ] **Mini-relatório de negócios (no README ou no chat):** Responder com base nos números das suas queries:
+  1. Qual **categoria de tecnologia** concentra mais estrelas e mais forks na Microsoft?
+  2. Em qual **faixa de popularidade** está a maioria dos repositórios?
+  3. Quais projetos se destacaram na **taxa de forks por estrela** e o que eles têm em comum?
 
 ---
 
