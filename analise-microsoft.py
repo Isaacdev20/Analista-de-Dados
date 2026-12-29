@@ -67,6 +67,8 @@ DfMeanStar = df['stargazers_count'].mean()
 MoreIssues = df.nlargest(1,"open_issues_count")[["full_name","open_issues_count"]]
 #print(MoreIssues.to_string(index=False))
 
+'''
+
 print("TOTAL DE REPOSITÓRIOS:", len(df))
 
 print("\nREPOSITÓRIOS PYTHON:")
@@ -86,6 +88,8 @@ print(DfMeanStar)
 
 print("\nPROJETO COM MAIS ISSUES:")
 print(MoreIssues.to_string(index=False))
+'''
+
 
 '''
 
@@ -93,4 +97,18 @@ print(MoreIssues.to_string(index=False))
 MISSAO 4
 
 
+
 '''
+
+#saber quantos repositorios tem a coluna languase vazio
+
+NullCountLanguage = df["language"].isna().sum()
+
+#mostrar o nome desses vazios
+NameNullCountLanguage= df.loc[df["language"].isna(),"full_name"]
+
+#print(NameNullCountLanguage)
+
+#mediana de estrelas
+MedianStars = df["stargazers_count"].median()
+print(MedianStars)

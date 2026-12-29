@@ -140,23 +140,26 @@ Durante o desenvolvimento, foram praticados:
 
 ---
 
-## 10. Missão 004 — Fechamento de Pandas + Avaliação Gerencial
+## 10. Missão 005 — Banco de Dados e Primeiras Consultas SQL
 
-### Parte 1 — Tarefas no código (`analise-microsoft.py`)
+### Parte 1 — Preparar e salvar os dados no banco (ETL básico)
 
-- [ ] **Fechar o item 5.8:** Descobrir quantos repositórios estão sem linguagem definida na coluna `language` e listar o `full_name` deles *(dica: `.isna()` no Pandas)*.
-- [ ] **Testar a média de estrelas:** Calcular a **mediana** de `stargazers_count` e comparar com a média de **22.676,15**.
-- [ ] **Limpar o script:** Remover códigos comentados e variáveis antigas que não estão sendo usadas no resultado final.
-- [ ] **Atualizar o README:** Preencher o resultado do item **5.8** após rodar a consulta.
+- [ ] **Criar o script de carga (`carregar_banco.py`):** Buscar os dados da API do GitHub (Microsoft) e selecionar apenas as colunas úteis:
+  `id`, `name`, `full_name`, `language`, `stargazers_count`, `forks_count`, `open_issues_count`, `created_at`, `updated_at`.
+- [ ] **Salvar na tabela `repositorios`:** Persistir o DataFrame em um banco de dados SQL (SQLite com `sqlite3` + `df.to_sql(...)`, ou PostgreSQL).
 
-### Parte 2 — Avaliação Gerencial (responder na reunião de alinhamento)
+### Parte 2 — As 7 consultas SQL obrigatórias (`consultas.sql`)
 
-- [ ] **1. Média vs. Realidade:** A média deu ~22,6 mil estrelas. Com base no Top 10 e na mediana que você calcular, você diria para a diretoria que *"um repositório típico da Microsoft tem cerca de 22 mil estrelas"*? Por quê?
-- [ ] **2. Estrelas vs. Forks:** Três projetos do Top 5 de forks são educacionais (`generative-ai-for-beginners`, `ai-agents-for-beginners`, `Web-Dev-For-Beginners`). Por que cursos recebem proporcionalmente muito mais **forks** do que ferramentas como `PowerToys` ou `terminal`?
-- [ ] **3. Visão crítica de negócio:** O `microsoft/vscode` tem **20.826 issues abertas**. Se um diretor disser *"O VS Code está cheio de bugs e fora de controle"*, como você responderia usando contexto de dados?
+- [ ] **1. Total de repositórios:** usar `SELECT` e `COUNT(*)`.
+- [ ] **2. Repositórios em Python:** usar `WHERE language = 'Python'`.
+- [ ] **3. Top 5 linguagens mais usadas:** usar `GROUP BY`, `COUNT(*)`, `ORDER BY` e `LIMIT` *(filtrando `WHERE language IS NOT NULL`)*.
+- [ ] **4. Top 10 projetos com mais estrelas:** retornar `full_name` e `stargazers_count` com `ORDER BY ... DESC LIMIT 10`.
+- [ ] **5. Top 5 projetos com mais forks:** retornar `full_name` e `forks_count`.
+- [ ] **6. Média de estrelas:** usar `AVG(stargazers_count)`.
+- [ ] **7. Repositórios sem linguagem identificada:** usar `WHERE language IS NULL` para listar os nomes e contar quantos são.
 
 ---
 
-**Status:** Em andamento — Missão 004.  
+**Status:** Em andamento — Missão 005.  
 **Projeto:** 001 — Repositórios da Microsoft.  
 **Área:** Análise de Dados.
